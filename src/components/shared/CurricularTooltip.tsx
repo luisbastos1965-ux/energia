@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { Info, X } from "lucide-react";
-import { MB1_T2_GLOSSARY } from "@/lib/glossary";
+import { MB1_ENERGIA_GLOSSARY } from "@/lib/glossary";
 
 interface Props {
-  conceptKey: keyof typeof MB1_T2_GLOSSARY;
+  conceptKey: keyof typeof MB1_ENERGIA_GLOSSARY;
   label?: string;
 }
 
 export function CurricularTooltip({ conceptKey, label }: Props) {
   const [open, setOpen] = useState(false);
-  const entry = MB1_T2_GLOSSARY[conceptKey];
+  const entry = MB1_ENERGIA_GLOSSARY[conceptKey];
 
   if (!entry) return null;
 
