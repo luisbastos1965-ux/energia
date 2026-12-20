@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ENERGIA — Dependência e Transição em Portugal",
+  title: "ENERGIA — Transição Energética de Portugal",
   description:
-    "Simulador sistémico mobile-first de dependência energética externa, choques internacionais e geotermia nos Açores.",
+    "Simulador sistémico mobile-first de fontes renováveis, intermitência, geotermia e dependência energética externa.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
