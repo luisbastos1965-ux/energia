@@ -25,6 +25,7 @@ import { GameHud, HudMetric } from "@/components/shared/GameHud";
 import { CurricularTooltip } from "@/components/shared/CurricularTooltip";
 import { ReportScreen, ScenarioSummary } from "@/components/shared/ReportScreen";
 import { TitleScreen } from "@/components/shared/TitleScreen";
+import { EnergiaScene } from "@/components/game/EnergiaScene";
 import { MB1_T2_GLOSSARY } from "@/lib/glossary";
 
 type WeatherMode =
@@ -472,8 +473,8 @@ export function EnergiaSim() {
       totalCost <= 110
         ? "Acessível"
         : totalCost <= 125
-          ? "Caro"
-          : "Proibitivo";
+        ? "Caro"
+        : "Proibitivo";
     const costStatus: "ok" | "warn" | "danger" =
       totalCost <= 110 ? "ok" : totalCost <= 125 ? "warn" : "danger";
 
@@ -546,10 +547,10 @@ export function EnergiaSim() {
           hydroPct >= 80
             ? -4
             : hydroPct >= 50
-              ? -2
-              : hydroPct <= 20
-                ? 2
-                : 0;
+            ? -2
+            : hydroPct <= 20
+            ? 2
+            : 0;
         return Math.max(0, Math.min(100, prev + delta));
       });
 
@@ -677,12 +678,13 @@ export function EnergiaSim() {
     return (
       <div
         key={s.id}
-        className={`rounded-2xl border px-3.5 py-2.5 space-y-2 transition ${isUnavailable
+        className={`rounded-2xl border px-3.5 py-2.5 space-y-2 transition ${
+          isUnavailable
             ? "border-stone-800/60 bg-stone-900/45 opacity-60"
             : s.kind === "fossil" && s.pct > 0
-              ? "border-rose-500/35 bg-stone-900/90"
-              : "border-stone-800/80 bg-stone-900/85"
-          }`}
+            ? "border-rose-500/35 bg-stone-900/90"
+            : "border-stone-800/80 bg-stone-900/85"
+        }`}
       >
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5">
@@ -708,8 +710,9 @@ export function EnergiaSim() {
 
           <div className="text-right tabular-nums">
             <span
-              className={`block text-sm font-bold leading-tight ${isUnavailable ? "text-stone-500" : "text-amber-300"
-                }`}
+              className={`block text-sm font-bold leading-tight ${
+                isUnavailable ? "text-stone-500" : "text-amber-300"
+              }`}
             >
               {s.output} MW
             </span>
@@ -726,8 +729,9 @@ export function EnergiaSim() {
           step={10}
           value={s.pct}
           onChange={(e) => setLevel(s.id, Number(e.target.value))}
-          className={`w-full cursor-pointer ${s.kind === "fossil" ? "accent-rose-500" : "accent-emerald-500"
-            }`}
+          className={`w-full cursor-pointer ${
+            s.kind === "fossil" ? "accent-rose-500" : "accent-emerald-500"
+          }`}
         />
 
         <div className="flex items-center justify-between text-[10px] text-stone-500 tabular-nums">
@@ -741,12 +745,13 @@ export function EnergiaSim() {
 
           {s.id === "hidrica" ? (
             <span
-              className={`inline-flex items-center gap-1 font-medium ${hydroReserve <= 25
+              className={`inline-flex items-center gap-1 font-medium ${
+                hydroReserve <= 25
                   ? "text-rose-400"
                   : hydroReserve <= 50
-                    ? "text-amber-300"
-                    : "text-cyan-300"
-                }`}
+                  ? "text-amber-300"
+                  : "text-cyan-300"
+              }`}
             >
               <Droplets className="h-3 w-3" />
               Reserva: {hydroReserve}%
@@ -781,7 +786,7 @@ export function EnergiaSim() {
       />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-3 pb-24 space-y-3">
-        {/* Seletor de Missões */}
+        {/* Seletor de Missões (altura confortável min-h-[40px]) */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {MISSIONS.map((m) => {
             const active = m.id === missionId;
@@ -791,13 +796,13 @@ export function EnergiaSim() {
                 key={m.id}
                 type="button"
                 onClick={() => selectMission(m.id)}
-                className={`inline-flex shrink-0 sm:flex-1 min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-medium transition ${active
+                className={`inline-flex shrink-0 sm:flex-1 min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-medium transition ${
+                  active
                     ? "bg-amber-500 text-stone-950 font-semibold shadow-[0_0_16px_rgba(245,158,11,0.22)]"
                     : isDone
-                      ? "bg-emerald-950/50 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-950/80"
-                      : "bg-stone-900/90 text-stone-400 border border-stone-800/90 hover:border-stone-700 hover:text-stone-200"
-                  }`}
-
+                    ? "bg-emerald-950/50 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-950/80"
+                    : "bg-stone-900/90 text-stone-400 border border-stone-800/90 hover:border-stone-700 hover:text-stone-200"
+                }`}
               >
                 {m.id === "sandbox" ? (
                   <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -810,16 +815,18 @@ export function EnergiaSim() {
           })}
         </div>
 
-        {/* Card de Missão (compacto) */}
+        {/* Card de Missão */}
         <div
-          className={`relative overflow-hidden rounded-2xl border px-3.5 py-2.5 transition ${missionMet
+          className={`relative overflow-hidden rounded-2xl border px-3.5 py-2.5 transition ${
+            missionMet
               ? "border-emerald-500/40 bg-gradient-to-br from-emerald-950/40 via-stone-900/80 to-stone-950"
               : "border-stone-800/90 bg-gradient-to-br from-stone-900/95 via-stone-900/75 to-stone-950"
-            }`}
+          }`}
         >
           <div
-            className={`absolute inset-y-0 left-0 w-1 ${missionMet ? "bg-emerald-400" : "bg-amber-500"
-              }`}
+            className={`absolute inset-y-0 left-0 w-1 ${
+              missionMet ? "bg-emerald-400" : "bg-amber-500"
+            }`}
           />
 
           <div className="flex flex-col gap-2 pl-2 sm:flex-row sm:items-center sm:justify-between">
@@ -827,10 +834,11 @@ export function EnergiaSim() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span
-                    className={`inline-flex h-6 w-6 items-center justify-center rounded-lg ${missionMet
+                    className={`inline-flex h-6 w-6 items-center justify-center rounded-lg ${
+                      missionMet
                         ? "bg-emerald-500/15 text-emerald-400 animate-pulse"
                         : "bg-amber-500/15 text-amber-400"
-                      }`}
+                    }`}
                   >
                     {missionMet ? (
                       <Trophy className="h-3.5 w-3.5" />
@@ -854,10 +862,11 @@ export function EnergiaSim() {
                 <button
                   type="button"
                   onClick={() => setShowHint((v) => !v)}
-                  className={`inline-flex h-6 items-center gap-1 rounded-lg border px-2 text-[11px] font-medium transition ${showHint
+                  className={`inline-flex h-6 items-center gap-1 rounded-lg border px-2 text-[11px] font-medium transition ${
+                    showHint
                       ? "border-amber-500/50 bg-amber-500/15 text-amber-200"
                       : "border-stone-700/80 bg-stone-950/80 text-amber-300 hover:bg-stone-800"
-                    }`}
+                  }`}
                 >
                   <Lightbulb className="h-3 w-3" />
                   {showHint ? "Fechar" : "Dica"}
@@ -885,10 +894,11 @@ export function EnergiaSim() {
                   {sim.checks.map((chk, idx) => (
                     <span
                       key={idx}
-                      className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10px] font-medium ${chk.done
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10px] font-medium ${
+                        chk.done
                           ? "border-emerald-500/40 bg-emerald-950/45 text-emerald-300"
                           : "border-amber-500/30 bg-amber-950/20 text-amber-200"
-                        }`}
+                      }`}
                     >
                       {chk.done ? (
                         <CheckCircle2 className="h-3 w-3 text-emerald-400" />
@@ -932,6 +942,20 @@ export function EnergiaSim() {
           </div>
         </div>
 
+        {/* Esquema Animado da Rede Elétrica */}
+        <EnergiaScene
+          weather={weather}
+          eolicaPct={levels.eolica ?? 0}
+          solarPct={levels.solar ?? 0}
+          hidricaPct={levels.hidrica ?? 0}
+          geotermiaPct={levels.geotermia ?? 0}
+          gasPct={levels.gas ?? 0}
+          carvaoPct={levels.carvao ?? 0}
+          hydroReserve={hydroReserve}
+          coverage={sim.coverage}
+          costStatus={sim.costStatus}
+        />
+
         {/* Painel de Cenário + Barra de Mix Empilhada */}
         <div className="rounded-2xl border border-stone-800/80 bg-stone-900/90 px-4 py-3 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -952,12 +976,13 @@ export function EnergiaSim() {
             </div>
 
             <span
-              className={`rounded-lg border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${sim.dependency <= 20
+              className={`rounded-lg border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${
+                sim.dependency <= 20
                   ? "border-emerald-500/30 bg-emerald-950/35 text-emerald-300"
                   : sim.dependency <= 45
-                    ? "border-amber-500/30 bg-amber-950/30 text-amber-200"
-                    : "border-rose-500/35 bg-rose-950/35 text-rose-300"
-                }`}
+                  ? "border-amber-500/30 bg-amber-950/30 text-amber-200"
+                  : "border-rose-500/35 bg-rose-950/35 text-rose-300"
+              }`}
             >
               Dep. externa: {sim.dependency}%
             </span>
@@ -971,10 +996,11 @@ export function EnergiaSim() {
                     key={mode}
                     type="button"
                     onClick={() => setWeather(mode)}
-                    className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${weather === mode
+                    className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                      weather === mode
                         ? "border-amber-500 bg-amber-500/20 text-amber-200"
                         : "border-stone-800 bg-stone-950 text-stone-400 hover:text-stone-200"
-                      }`}
+                    }`}
                   >
                     {WEATHER_INFO[mode].label}
                   </button>
